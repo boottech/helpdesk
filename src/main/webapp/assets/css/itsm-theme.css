@@ -1,0 +1,60 @@
+:root {
+    --brand-primary: #2563eb;
+    --sidebar-width: 260px;
+}
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bs-tertiary-bg);
+}
+.sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    background: var(--bs-body-bg);
+    border-right: 1px solid var(--bs-border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1030;
+}
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+}
+.nav-link-itsm {
+    color: var(--bs-body-color);
+    border-radius: 0.5rem;
+    padding: 0.65rem 1rem;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+.nav-link-itsm:hover, .nav-link-itsm.active {
+    background-color: var(--brand-primary);
+    color: #fff;
+}
+.kpi-card {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.85rem;
+    background: var(--bs-body-bg);
+    transition: transform 0.15s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-2px);
+}
+.badge-sla-EN_TIEMPO, .badge-sla-CUMPLIDO { background-color: #16a34a; color: #fff; }
+.badge-sla-PROXIMO_VENCER { background-color: #f59e0b; color: #000; }
+.badge-sla-VENCIDO { background-color: #dc2626; color: #fff; }
+.badge-sla-PAUSADO { background-color: #64748b; color: #fff; }
+
+@media (max-width: 991px) {
+    .sidebar { position: static; width: 100%; min-height: auto; }
+    .main-content { margin-left: 0; }
+}
+
+.sidebar {overflow-y:auto;max-height:100vh;} .main-content {max-width:1800px;} .card {border-radius: .85rem;} .table-responsive {border-radius:.75rem;} .nav-link-itsm:focus-visible,button:focus-visible {outline:3px solid var(--brand-primary);outline-offset:2px;} @media(max-width:991px){.sidebar{max-height:none}.main-content{padding:1rem!important}}
+
+:root{--sidebar-width:270px;--brand-primary:#2459c4} .sidebar{background:#14243c;color:#eef4ff;border:0}.sidebar .nav-link-itsm{color:#e2eaf7}.sidebar .text-secondary{color:#b6c5da!important}.nav-section{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#aabbd2;padding:1rem .8rem .5rem}.workspace-bar{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--bs-border-color);padding:0 0 1rem;margin-bottom:1.5rem;color:var(--bs-secondary-color)}.card,.kpi-card{box-shadow:0 3px 14px #14243c0b;border:1px solid var(--bs-border-color)}.table th{font-size:.78rem;text-transform:uppercase;letter-spacing:.035em}.form-control,.form-select{min-height:42px}.main-content h1{font-weight:700;letter-spacing:-.025em}.nav-hidden .sidebar{display:none!important}.nav-hidden .main-content{margin-left:0}.sidebar .btn-outline-secondary{color:#e2eaf7}.sidebar .btn-outline-danger{color:#ffb8b8}@media(max-width:991px){.sidebar{position:static}.workspace-bar{position:sticky;top:0;background:var(--bs-body-bg);z-index:10}}

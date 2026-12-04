@@ -1,0 +1,10 @@
+SET NOCOUNT ON;
+IF DB_NAME() <> N'itsm_helpdesk_v2_test' THROW 51000,'Seleccione la copia de pruebas',1;
+SELECT * FROM dbo.esquema_versiones ORDER BY fecha;
+IF NOT EXISTS(SELECT 1 FROM dbo.esquema_versiones WHERE version='2.0-rc2') THROW 51001,'Falta migración RC2',1;
+DBCC CHECKCONSTRAINTS WITH ALL_CONSTRAINTS;
+SELECT COUNT(*) AS tickets FROM dbo.tickets;
+SELECT COUNT(*) AS usuarios FROM dbo.usuarios;
+SELECT * FROM dbo.sla_alertas ORDER BY fecha DESC;
+SELECT * FROM dbo.workflow_eventos ORDER BY id DESC;
+SELECT * FROM dbo.ticket_escalamientos WHERE id_usuario_ejecutor IS NULL;

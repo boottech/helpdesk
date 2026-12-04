@@ -1,0 +1,7 @@
+db.host=localhost
+db.port=1433
+db.name=itsm_helpdesk_v2_test
+db.user=nexus_app
+db.password=CAMBIAR
+db.encrypt=true
+db.trustServerCertificate=false

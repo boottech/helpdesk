@@ -1,0 +1,11 @@
+/target/
+/.idea/
+*.iml
+*.war
+*.bak
+*.mdf
+*.ldf
+nexus-db.properties
+**/db.properties
+.env
+/uploads/

@@ -1,0 +1,8 @@
+package com.itsm.helpdesk.controller;
+import com.itsm.helpdesk.dao.*; import com.itsm.helpdesk.model.Usuario;
+import jakarta.servlet.*; import jakarta.servlet.annotation.WebServlet; import jakarta.servlet.http.*; import java.io.*; import java.sql.*;
+@WebServlet("/admin/organizacion") public class OrganizacionServlet extends HttpServlet {
+ private final OrganizacionDAO dao=new OrganizacionDAO();
+ protected void doGet(HttpServletRequest q,HttpServletResponse r)throws ServletException,IOException{try{for(String t:new String[]{"departamentos","equipos","miembros"})q.setAttribute(t,dao.listar(t));q.setAttribute("agentes",new UsuarioDAO().listarTodos().stream().filter(u->u.isActivo()&&!"Usuario Solicitante".equals(u.getRolNombre())).toList());q.getRequestDispatcher("/WEB-INF/views/admin/organizacion.jsp").forward(q,r);}catch(SQLException e){throw new ServletException(e);}}
+ protected void doPost(HttpServletRequest q,HttpServletResponse r)throws ServletException,IOException{try{String a=q.getParameter("action"), n=q.getParameter("nombre"); if(!"miembro".equals(a)&&(n==null||n.isBlank()||n.length()>120)){r.sendError(400);return;}int id=q.getParameter("id")==null?0:Integer.parseInt(q.getParameter("id"));int u=q.getParameter("usuario")==null?0:Integer.parseInt(q.getParameter("usuario"));dao.guardar(a,n,id,u);Usuario actor=(Usuario)q.getSession().getAttribute("usuarioLogueado");new CatalogoDAO().registrarAuditoria(actor.getIdUsuario(),"organizacion",String.valueOf(id),"CREAR_"+a,"Cambio organizacional",q.getRemoteAddr());r.sendRedirect(q.getContextPath()+"/admin/organizacion");}catch(IllegalArgumentException e){r.sendError(400);}catch(SQLException e){throw new ServletException(e);}}
+}

@@ -1,0 +1,6 @@
+# Beta incremental
+Compilación javac --release 17 de modelos, DAO, servicios y utilidades sin Servlet: aprobada. SlaSmoke: 3 casos aprobados (feriado y fin de semana, horario partido, inicio antes de apertura). No se ejecutó Maven, JSP, Tomcat ni SQL Server; no hay WAR nuevo. 
+## Alcance
+Reglas de creación por prioridad y equipo, selección de técnico por carga dentro de la primera regla elegible; no motor general ni scheduler. Conocimiento: creación, publicación y consulta, sin edición/versiones/búsqueda. Campos globales texto/número/fecha, validación y persistencia con ticket; no formularios por servicio. SLA: selección por criterios, intervalos múltiples, primera respuesta explícita y autorización de pausa; duración de pausa aún en minutos corridos, sin versionado ni alertas programadas. Navegación y CSS mejorados, no rediseño completo ni dashboards independientes. Las operaciones de auditoría y comunicación heredadas no son todas atómicas. 
+## Pruebas locales pendientes
+Ejecutar instalación o migración en copia, iniciar sesión, crear equipo y miembro, crear regla, campo obligatorio y artículo publicado; registrar ticket, comprobar asignación y valores, comprobar artículo como agente, registrar comunicación efectiva, probar permisos y pausa. No usar en producción hasta validar.
